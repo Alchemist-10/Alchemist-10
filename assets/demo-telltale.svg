@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" width="960" height="270" viewBox="0 0 960 270" role="img" aria-labelledby="title desc">
+  <title id="title">TellTale DNS cache hit</title>
+  <desc id="desc">Illustrated request flow. The resolver checks the query, reads a valid answer from its TTL cache, and replies to the client over UDP.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#30333f"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1L6 4L1 7" fill="none" stroke="#8a8e9d" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <style>
+    .packet { opacity: 0 }
+    @media (prefers-reduced-motion: no-preference) {
+      svg:not(:target) .packet { animation: resolve 3.7s ease-in-out both }
+      svg:not(:target) .cache-signal { animation: hit 1.2s 1.45s ease-out both }
+    }
+    @keyframes resolve {
+      0% { opacity: 0; transform: translateX(0) }
+      8% { opacity: 1 }
+      32% { transform: translateX(231px) }
+      61% { transform: translateX(462px) }
+      90% { opacity: 1; transform: translateX(693px) }
+      100% { opacity: 0; transform: translateX(693px) }
+    }
+    @keyframes hit {
+      from { opacity: 0 }
+      to { opacity: 1 }
+    }
+  </style>
+  <rect x="1" y="1" width="958" height="268" rx="14" fill="#11131a" stroke="#343641" stroke-width="2"/>
+  <rect x="16" y="16" width="928" height="238" fill="url(#grid)"/>
+  <g font-family="ui-monospace, Consolas, monospace">
+    <text x="36" y="50" fill="#ffd083" font-size="16" letter-spacing="2">ILLUSTRATED CACHE HIT</text>
+    <text x="924" y="50" text-anchor="end" fill="#aeb2c1" font-size="16">example.com · A</text>
+    <path d="M36 69H924" stroke="#343641"/>
+    <path d="M133.5 105H826.5" stroke="#555b6e" stroke-width="2" stroke-dasharray="4 5"/>
+    <path d="M133.5 106V133M364.5 106V133M595.5 106V133M826.5 106V133" stroke="#555b6e" stroke-width="2"/>
+    <path d="M231 171H265M462 171H496M693 171H727" fill="none" stroke="#8a8e9d" stroke-width="2" marker-end="url(#arrow)"/>
+    <g fill="#1c1f2a" stroke="#494e60" stroke-width="2">
+      <rect x="36" y="133" width="195" height="80" rx="8"/>
+      <rect x="267" y="133" width="195" height="80" rx="8"/>
+      <rect x="498" y="133" width="195" height="80" rx="8" fill="#292419"/>
+      <rect x="729" y="133" width="195" height="80" rx="8"/>
+    </g>
+    <rect class="cache-signal" x="498" y="133" width="195" height="80" rx="8" fill="none" stroke="#ffd083" stroke-width="2"/>
+    <g text-anchor="middle" fill="#f3f4f8" font-size="20" font-weight="700">
+      <text x="133.5" y="168">Client query</text>
+      <text x="364.5" y="168">Traffic checks</text>
+      <text x="595.5" y="168" fill="#ffd083">TTL cache</text>
+      <text x="826.5" y="168">UDP reply</text>
+    </g>
+    <g text-anchor="middle" fill="#aeb2c1" font-size="15">
+      <text x="133.5" y="192">A record</text>
+      <text x="364.5" y="192">Validate + filter</text>
+      <text x="595.5" y="192">Valid answer found</text>
+      <text x="826.5" y="192">Answer returned</text>
+    </g>
+    <g class="packet" fill="#ffd083">
+      <circle cx="133.5" cy="105" r="9" opacity=".24"/>
+      <rect x="130" y="101.5" width="7" height="7" rx="1"/>
+    </g>
+  </g>
+</svg>

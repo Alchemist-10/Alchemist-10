@@ -16,40 +16,52 @@
 
 ### Selected builds
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Alchemist-10/Telltale-DNS"><img src="assets/project-telltale.svg" alt="TellTale DNS: query filtering and multithreaded DNS resolution" width="100%" /></a>
-<h3>TellTale DNS</h3>
-<p>A multithreaded DNS resolver with caching, security filtering, tunneling detection, and audit logging.</p>
-<p><strong>~36K QPS in a local cache-hit benchmark · 23 end-to-end checks</strong></p>
-<p>C++17 · UDP sockets · Multithreading · Linux</p>
-<a href="https://github.com/Alchemist-10/Telltale-DNS">Explore the repository →</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Alchemist-10/turbformer"><img src="assets/project-turbformer.svg" alt="TurbFormer: data, a Swin Transformer, and model evaluation" width="100%" /></a>
-<h3>TurbFormer</h3>
-<p>Image restoration under atmospheric turbulence, combining physics-based training data with a Swin Transformer model.</p>
-<p><strong>30K+ generated samples · DDP/FSDP training</strong></p>
-<p>Python · PyTorch · Computer vision</p>
-<a href="https://github.com/Alchemist-10/turbformer">Explore the research →</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Alchemist-10/nexus_submitted"><img src="assets/project-nexus.svg" alt="Nexus: a campus community connecting people and mentorship" width="100%" /></a>
-<h3>Nexus</h3>
-<p>A campus collaboration and mentorship platform, with relational data, validated APIs, search, and session workflows.</p>
-<p>Next.js · TypeScript · PostgreSQL · Supabase</p>
-<a href="https://github.com/Alchemist-10/nexus_submitted">Repository →</a> &nbsp; <a href="https://nexus-landing-alpha.vercel.app/">Live site ↗</a>
-</td>
-<td width="50%" valign="top">
-<h3>Also on the workbench</h3>
-<p><a href="https://github.com/Alchemist-10/XEngine"><strong>XEngine ↗</strong></a><br/>Concurrent document collection and search over 5K+ documents, with BM25 ranking and a Flask API.<br/><sub>C++ · Python · Retrieval</sub></p>
-<p><a href="https://github.com/Alchemist-10/SynkIndia"><strong>SyncIndia ↗</strong></a><br/>Audio/video preprocessing and lip-sync generation across three Indian languages.<br/><sub>PyTorch · OpenCV · FFmpeg</sub></p>
-</td>
-</tr>
-</table>
+#### TellTale DNS
+
+<a href="https://github.com/Alchemist-10/Telltale-DNS">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/demo-telltale.svg#still" />
+    <img src="assets/demo-telltale.svg" alt="Illustrated cache hit in TellTale DNS: a client query passes traffic checks, finds a valid cached answer, and sends a UDP reply." width="100%" />
+  </picture>
+</a>
+
+A multithreaded DNS resolver with caching, security filtering, tunneling detection, and audit logging. **~36K QPS** in a local cache-hit benchmark, with **23 end-to-end checks**.
+
+[Repository ↗](https://github.com/Alchemist-10/Telltale-DNS) · C++17 · UDP sockets · Linux
+
+#### TurbFormer
+
+<a href="https://github.com/Alchemist-10/turbformer">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/demo-turbformer.svg#still" />
+    <img src="assets/demo-turbformer.svg" alt="A TurbFormer test result showing a distorted ring input, the restored output, and the ground truth." width="100%" />
+  </picture>
+</a>
+
+A Swin Transformer for image restoration under atmospheric turbulence, trained with **30K+ physics-based samples** and DDP/FSDP.
+
+[Research repository ↗](https://github.com/Alchemist-10/turbformer) · Python · PyTorch · Computer vision
+
+#### Nexus
+
+<a href="https://github.com/Alchemist-10/nexus_submitted#product-tour">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/demo-nexus.svg#still" />
+    <img src="assets/demo-nexus.svg" alt="Two screenshots from the Nexus portfolio demo showing a mentor directory and a completed introduction ticket." width="100%" />
+  </picture>
+</a>
+
+A campus mentorship platform for posting learning requests, finding a mentor, and booking an introductory session. The screenshots use the portfolio demo’s sample records.
+
+[Repository ↗](https://github.com/Alchemist-10/nexus_submitted) · [Live demo ↗](https://nexus-mentorship-akshay-vss-projects.vercel.app) · Next.js · TypeScript · PostgreSQL · Supabase
+
+<details>
+<summary>Also on the workbench</summary>
+
+- [XEngine](https://github.com/Alchemist-10/XEngine) collects and searches 5K+ documents with BM25 ranking and a Flask API.
+- [SyncIndia](https://github.com/Alchemist-10/SynkIndia) preprocesses audio and video and generates lip sync across three Indian languages.
+
+</details>
 
 ### Tools I work with
 
@@ -62,9 +74,11 @@
 ### A year, built one day at a time
 
 <picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/contribution-city-light.svg#still" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/contribution-city-dark.svg#still" />
   <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-city-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/contribution-city-light.svg" />
-  <img src="assets/contribution-city-dark.svg" alt="An isometric city generated from my real GitHub contribution calendar. Each lot is a day and each building's height follows that day's contribution count." width="100%" />
+  <img src="assets/contribution-city-dark.svg" alt="An isometric city with windows that light up across the skyline. Each lot is a day and each building is proportional to that day's GitHub contribution count." width="100%" />
 </picture>
 
 ---

@@ -5,9 +5,7 @@ Python standard library only. --refresh uses GITHUB_TOKEN; no credentials are st
 from __future__ import annotations
 import argparse
 from datetime import datetime, timedelta, timezone
-from html import escape
 import json
-import math
 import os
 from pathlib import Path
 import urllib.request
@@ -50,11 +48,13 @@ def city(calendar, theme):
     days = validate(calendar)
     dark = theme == 'dark'
     bg, ink, muted, line = ('#080808','#eeeeee','#a1a1a1','#343434') if dark else ('#fafafa','#151515','#666666','#c5c5c5')
+    window = '#ffd083' if dark else '#8b4d14'
     total = calendar['totalContributions']
     active = sum(d['contributionCount'] > 0 for d in days)
     peak = max(d['contributionCount'] for d in days)
     period = f"{days[0]['date']} / {days[-1]['date']}"
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc"><title id="title">Alchemist-10 contribution city</title><desc id="desc">{total} contributions across {len(days)} days; {active} active days. Each lot is one day; building height follows its count. No simulated contributions.</desc>',
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" id="still" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc"><title id="title">Alchemist-10 contribution city</title><desc id="desc">{total} contributions across {len(days)} days; {active} active days. Each lot is one day and each building is proportional to that day’s count.</desc>',
+         '<style>@keyframes lights-on{from{opacity:.14}to{opacity:1}}@media (prefers-reduced-motion:no-preference){svg:not(:target) .windows{animation:lights-on .85s ease-out var(--delay) both}}</style>',
          f'<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4" stroke="{ink}" stroke-width=".6"/></pattern></defs>',
          f'<rect width="1200" height="490" fill="{bg}"/>',
          f'<g font-family="monospace" fill="{ink}"><text x="46" y="46" font-size="12" letter-spacing="3">A YEAR, BUILT ONE DAY AT A TIME</text><text x="46" y="85" font-size="28" font-weight="bold">CONTRIBUTION CITY</text><text x="1154" y="46" text-anchor="end" font-size="12" fill="{muted}">ALCHEMIST-10 / GITHUB</text><text x="1154" y="81" text-anchor="end" font-size="12" fill="{muted}">{period}</text></g>']
@@ -67,13 +67,19 @@ def city(calendar, theme):
             s.append(f'<path d="M{x:.1f},{y:.1f}l10,-5 10,5 -10,5z" fill="{bg}" stroke="{line}" stroke-width=".7"/>')
             if not count:
                 continue
-            height = 9 + 28 * math.log2(count + 1)
+            height = 125 * count / peak
             shape = f'<g><title>{day["date"]}: {count} contributions</title>'
             shape += f'<path d="M{x:.1f},{y-height:.1f}l10,5v{height:.1f}l-10,-5z" fill="{bg}" stroke="{ink}" stroke-width=".8"/>'
             shape += f'<path d="M{x+10:.1f},{y-height+5:.1f}l10,-5v{height:.1f}l-10,5z" fill="url(#hatch)" stroke="{ink}" stroke-width=".8"/>'
             shape += f'<path d="M{x:.1f},{y-height:.1f}l10,-5 10,5 -10,5z" fill="{ink}" stroke="{ink}" stroke-width=".6"/>'
-            for level in range(12, int(height)-4, 11):
-                shape += f'<path d="M{x+3:.1f},{y-level:.1f}l4,2" stroke="{ink}" stroke-width="1.4"/>'
+            window_paths = [
+                f'M{x+2.5:.1f},{y-level:.1f}l4,2'
+                for level in range(4, int(height) - 2, 9)
+            ]
+            if window_paths:
+                delay = .12 + week_index * .058 + day['weekday'] * .064
+                shape += (f'<path class="windows" style="--delay:{delay:.2f}s" '
+                          f'd="{"".join(window_paths)}" fill="none" stroke="{window}" stroke-width="2.3"/>')
             buildings.append((y, shape + '</g>'))
     s.extend(shape for _, shape in sorted(buildings))
     s += [f'<path d="M46 392H1154" stroke="{line}"/>',f'<g font-family="monospace" fill="{ink}"><text x="46" y="426" font-size="28" font-weight="bold">{total}</text><text x="140" y="425" font-size="11" fill="{muted}">CONTRIBUTIONS</text><text x="365" y="426" font-size="28" font-weight="bold">{active}</text><text x="435" y="425" font-size="11" fill="{muted}">ACTIVE DAYS</text><text x="660" y="426" font-size="28" font-weight="bold">{peak}</text><text x="730" y="425" font-size="11" fill="{muted}">BUSIEST DAY</text><text x="46" y="464" font-size="10" fill="{muted}">ONE LOT = ONE DAY / HEIGHT FOLLOWS CONTRIBUTION COUNT / REFRESHED WEEKLY</text></g></svg>']

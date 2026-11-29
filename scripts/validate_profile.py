@@ -12,11 +12,11 @@ for asset in set(re.findall(r'assets/[a-zA-Z0-9_./-]+', text)):
 for svg in (root/'assets').glob('*.svg'):
     tree=ET.parse(svg)
     assert tree.getroot().tag.endswith('svg')
-    assert '<script' not in svg.read_text().lower()
+    assert '<script' not in svg.read_text(encoding='utf-8').lower()
 required_links = [
     'https://github.com/Alchemist-10/turbformer',
     'https://github.com/Alchemist-10/nexus_submitted',
-    'https://nexus-landing-alpha.vercel.app/',
+    'https://nexus-mentorship-akshay-vss-projects.vercel.app',
     'https://github.com/Alchemist-10/Telltale-DNS',
     'https://github.com/Alchemist-10/XEngine',
     'https://github.com/Alchemist-10/SynkIndia',
@@ -30,7 +30,9 @@ module=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 calendar=json.loads((root/'data/contributions.json').read_text())
 module.validate(calendar)
-assert module.city(calendar,'dark')==(root/'assets/contribution-city-dark.svg').read_text()
+for theme in ('dark', 'light'):
+    asset = root / f'assets/contribution-city-{theme}.svg'
+    assert module.city(calendar, theme) == asset.read_text(encoding='utf-8')
 bad=dict(calendar,totalContributions=calendar['totalContributions']+1)
 try:
     module.validate(bad)
