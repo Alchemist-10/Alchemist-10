@@ -33,11 +33,12 @@ module.validate(calendar)
 for theme in ('dark', 'light'):
     asset = root / f'assets/contribution-city-{theme}.svg'
     assert module.city(calendar, theme) == asset.read_text(encoding='utf-8')
-bad=dict(calendar,totalContributions=calendar['totalContributions']+1)
+daily_sum = sum(day['contributionCount'] for week in calendar['weeks'] for day in week['contributionDays'])
+bad = dict(calendar, totalContributions=daily_sum - 1)
 try:
     module.validate(bad)
 except ValueError:
     pass
 else:
     raise AssertionError('Corrupted totals were accepted')
-print(f'Profile assets and {len(required_links)} required links validated; contribution counts agree.')
+print(f'Profile assets, {len(required_links)} required links, and GitHub contribution counts validated.')

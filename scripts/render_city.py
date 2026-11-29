@@ -4,7 +4,7 @@ Python standard library only. --refresh uses GITHUB_TOKEN; no credentials are st
 """
 from __future__ import annotations
 import argparse
-from datetime import datetime, timedelta, timezone
+from datetime import datetime
 import json
 import os
 from pathlib import Path
@@ -18,10 +18,28 @@ def fetch_calendar():
     token = os.environ.get('GITHUB_TOKEN')
     if not token:
         raise RuntimeError('Set GITHUB_TOKEN to refresh, or omit --refresh to use the saved snapshot.')
-    now = datetime.now(timezone.utc)
-    start = (now - timedelta(days=364)).replace(hour=0, minute=0, second=0, microsecond=0)
-    query = '''query($from:DateTime!,$to:DateTime!){ user(login:"Alchemist-10") { contributionsCollection(from:$from,to:$to) { contributionCalendar { totalContributions weeks { contributionDays { date contributionCount weekday } } } } } }'''
-    request = urllib.request.Request('https://api.github.com/graphql', data=json.dumps({'query':query,'variables':{'from':start.isoformat(),'to':now.isoformat()}}).encode(), headers={'Authorization':f'Bearer {token}','User-Agent':'Alchemist-10-profile-city','Content-Type':'application/json'})
+    # Use GitHub's default rolling calendar to match the profile's date boundaries.
+    query = '''
+    query {
+      user(login: "Alchemist-10") {
+        contributionsCollection {
+          contributionCalendar {
+            totalContributions
+            weeks { contributionDays { date contributionCount weekday } }
+          }
+        }
+      }
+    }
+    '''
+    request = urllib.request.Request(
+        'https://api.github.com/graphql',
+        data=json.dumps({'query': query}).encode(),
+        headers={
+            'Authorization': f'Bearer {token}',
+            'User-Agent': 'Alchemist-10-profile-city',
+            'Content-Type': 'application/json',
+        },
+    )
     with urllib.request.urlopen(request, timeout=30) as response:
         result = json.load(response)
     if result.get('errors'):
@@ -39,8 +57,10 @@ def validate(calendar):
         datetime.strptime(day['date'], '%Y-%m-%d')
         if not isinstance(day['contributionCount'], int) or day['contributionCount'] < 0 or not 0 <= day['weekday'] <= 6:
             raise ValueError('Invalid day record.')
-    if sum(d['contributionCount'] for d in days) != calendar['totalContributions']:
-        raise ValueError('Calendar totals do not agree.')
+    # GitHub's headline total can exceed the sum of its published daily counts.
+    total = calendar['totalContributions']
+    if not isinstance(total, int) or total < sum(d['contributionCount'] for d in days):
+        raise ValueError('GitHub total is lower than the sum of the daily counts.')
     return days
 
 
@@ -50,10 +70,13 @@ def city(calendar, theme):
     bg, ink, muted, line = ('#080808','#eeeeee','#a1a1a1','#343434') if dark else ('#fafafa','#151515','#666666','#c5c5c5')
     window = '#ffd083' if dark else '#8b4d14'
     total = calendar['totalContributions']
+    mapped = sum(d['contributionCount'] for d in days)
     active = sum(d['contributionCount'] > 0 for d in days)
     peak = max(d['contributionCount'] for d in days)
     period = f"{days[0]['date']} / {days[-1]['date']}"
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" id="still" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc"><title id="title">Alchemist-10 contribution city</title><desc id="desc">{total} contributions across {len(days)} days; {active} active days. Each lot is one day and each building is proportional to that day’s count.</desc>',
+    coverage = f' The daily grid accounts for {mapped} of those contributions.' if mapped < total else ''
+    map_note = f' / {mapped} MAPPED TO DAILY LOTS' if mapped < total else ''
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" id="still" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc"><title id="title">Alchemist-10 contribution city</title><desc id="desc">GitHub reports {total} contributions.{coverage} The daily grid spans {len(days)} days, with {active} active days. Each lot is one day and each building is proportional to that day’s count.</desc>',
          '<style>@keyframes lights-on{from{opacity:.14}to{opacity:1}}@media (prefers-reduced-motion:no-preference){svg:not(:target) .windows{animation:lights-on .85s ease-out var(--delay) both}}</style>',
          f'<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4" stroke="{ink}" stroke-width=".6"/></pattern></defs>',
          f'<rect width="1200" height="490" fill="{bg}"/>',
@@ -82,7 +105,7 @@ def city(calendar, theme):
                           f'd="{"".join(window_paths)}" fill="none" stroke="{window}" stroke-width="2.3"/>')
             buildings.append((y, shape + '</g>'))
     s.extend(shape for _, shape in sorted(buildings))
-    s += [f'<path d="M46 392H1154" stroke="{line}"/>',f'<g font-family="monospace" fill="{ink}"><text x="46" y="426" font-size="28" font-weight="bold">{total}</text><text x="140" y="425" font-size="11" fill="{muted}">CONTRIBUTIONS</text><text x="365" y="426" font-size="28" font-weight="bold">{active}</text><text x="435" y="425" font-size="11" fill="{muted}">ACTIVE DAYS</text><text x="660" y="426" font-size="28" font-weight="bold">{peak}</text><text x="730" y="425" font-size="11" fill="{muted}">BUSIEST DAY</text><text x="46" y="464" font-size="10" fill="{muted}">ONE LOT = ONE DAY / HEIGHT FOLLOWS CONTRIBUTION COUNT / REFRESHED WEEKLY</text></g></svg>']
+    s += [f'<path d="M46 392H1154" stroke="{line}"/>',f'<g font-family="monospace" fill="{ink}"><text x="46" y="426" font-size="28" font-weight="bold">{total}</text><text x="140" y="425" font-size="11" fill="{muted}">GITHUB CONTRIBUTIONS</text><text x="365" y="426" font-size="28" font-weight="bold">{active}</text><text x="435" y="425" font-size="11" fill="{muted}">ACTIVE DAYS</text><text x="660" y="426" font-size="28" font-weight="bold">{peak}</text><text x="730" y="425" font-size="11" fill="{muted}">BUSIEST DAY</text><text x="46" y="464" font-size="10" fill="{muted}">ONE LOT = ONE DAY / HEIGHT FOLLOWS DAILY COUNT{map_note} / REFRESHED WEEKLY</text></g></svg>']
     return ''.join(s)
 
 
