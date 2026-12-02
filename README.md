@@ -8,6 +8,7 @@
 </p>
 
 <p align="center">
+  <a href="https://akshayvs-portfolio.vercel.app/">Portfolio</a> &nbsp; / &nbsp;
   <a href="https://www.linkedin.com/in/akshay-vs-84381131a/">LinkedIn</a> &nbsp; / &nbsp;
   <a href="mailto:akshaykailath2020@gmail.com">Email</a>
 </p>
