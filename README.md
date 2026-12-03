@@ -14,8 +14,6 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/akshay-vs-84381131a/"><img src="assets/linkedin-button.svg" width="176" height="44" alt="LinkedIn profile" /></a>
   <a href="mailto:akshaykailath2020@gmail.com"><img src="assets/email-address-button.svg" width="288" height="44" alt="Email akshaykailath2020@gmail.com" /></a>
-  <br />
-  <code>akshaykailath2020@gmail.com</code>
 </p>
 
 ---
