@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://akshayvs-portfolio.vercel.app/"><img src="assets/portfolio-button.svg" width="176" height="44" alt="Open portfolio" /></a>
+  <a href="https://akshayvs-portfolio.vercel.app/"><img src="assets/portfolio-briefcase-button.svg" width="176" height="44" alt="Open portfolio" /></a>
 </p>
 
 <p align="center">

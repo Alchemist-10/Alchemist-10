@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="176" height="44" viewBox="0 0 176 44" role="img" aria-labelledby="title">
   <title id="title">Open portfolio</title>
   <rect x="1" y="1" width="174" height="42" rx="7" fill="#11131a" stroke="#c79e68" stroke-width="1.5"/>
-  <g fill="none" stroke="#ffd083" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="15" y="19" width="14" height="9" rx="1.5"/>
-    <path d="M19.5 19v-2h5v2M15 23h14m-7-.75v1.5"/>
-  </g>
+  <path d="M19 19v-2h6v2" fill="none" stroke="#ffd083" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="14" y="18.5" width="16" height="11" rx="2" fill="#ffd083"/>
+  <path d="M14 23h16m-8-1v2" fill="none" stroke="#11131a" stroke-width="1.25"/>
   <text x="37" y="27" fill="#f3f4f8" font-family="ui-monospace, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="1.2">PORTFOLIO</text>
   <path d="M143 26l8-8m-7 0h7v7" fill="none" stroke="#ffd083" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
