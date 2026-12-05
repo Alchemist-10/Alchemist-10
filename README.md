@@ -20,6 +20,32 @@
 
 ### Selected builds
 
+#### Nexus Rebuild
+
+<a href="https://github.com/Alchemist-10/nexus_submitted#product-tour">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/demo-nexus.svg#still" />
+    <img src="assets/demo-nexus.svg" alt="Two screenshots from the Nexus portfolio demo showing a mentor directory and a completed introduction ticket." width="100%" />
+  </picture>
+</a>
+
+A mentorship platform where engineering students can post a question, find a mentor, and book an introductory call. PostgreSQL transactions prevent overlapping bookings, and a background queue handles reminders. The public demo uses sample records and test payments.
+
+[Repository ↗](https://github.com/Alchemist-10/nexus_submitted) · [Live demo ↗](https://nexus-mentorship-akshay-vss-projects.vercel.app) · Next.js · TypeScript · PostgreSQL · Supabase
+
+#### LabOps
+
+An equipment borrowing workflow that checks inventory, manuals, and lab policies before proposing what to reserve. Each proposal cites the supporting documents and goes to a manager for approval. The database prevents overlapping bookings.
+
+Private repository · FastAPI · LangGraph · PostgreSQL
+
+#### Kirana Voice POS
+
+**In design.** A point-of-sale app for kirana shops. The goal is to turn a spoken Hinglish order into a cart the shopkeeper can review, then record the sale and update stock offline.
+
+<details>
+<summary>Earlier builds</summary>
+
 #### TellTale DNS
 
 <a href="https://github.com/Alchemist-10/Telltale-DNS">
@@ -45,22 +71,6 @@ A multithreaded DNS resolver with caching, security filtering, tunneling detecti
 A Swin Transformer for image restoration under atmospheric turbulence, trained with **30K+ physics-based samples** and DDP/FSDP.
 
 [Research repository ↗](https://github.com/Alchemist-10/turbformer) · Python · PyTorch · Computer vision
-
-#### Nexus
-
-<a href="https://github.com/Alchemist-10/nexus_submitted#product-tour">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/demo-nexus.svg#still" />
-    <img src="assets/demo-nexus.svg" alt="Two screenshots from the Nexus portfolio demo showing a mentor directory and a completed introduction ticket." width="100%" />
-  </picture>
-</a>
-
-A campus mentorship platform for posting learning requests, finding a mentor, and booking an introductory session. The screenshots use the portfolio demo’s sample records.
-
-[Repository ↗](https://github.com/Alchemist-10/nexus_submitted) · [Live demo ↗](https://nexus-mentorship-akshay-vss-projects.vercel.app) · Next.js · TypeScript · PostgreSQL · Supabase
-
-<details>
-<summary>Also on the workbench</summary>
 
 - [XEngine](https://github.com/Alchemist-10/XEngine) collects and searches 5K+ documents with BM25 ranking and a Flask API.
 - [SyncIndia](https://github.com/Alchemist-10/SynkIndia) preprocesses audio and video and generates lip sync across three Indian languages.
