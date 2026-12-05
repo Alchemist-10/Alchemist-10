@@ -78,11 +78,11 @@ A campus mentorship platform for posting learning requests, finding a mentor, an
 ### A year, built one day at a time
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/contribution-city-light.svg#still" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/contribution-city-dark.svg#still" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-city-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-city-light.svg" />
-  <img src="assets/contribution-city-dark.svg" alt="An isometric city with windows that light up across the skyline. Each lot is a day and each building is proportional to that day's GitHub contribution count." width="100%" />
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Alchemist-10/Alchemist-10/main/assets/contribution-city-light.svg?v=d21182cb6e47#still" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Alchemist-10/Alchemist-10/main/assets/contribution-city-dark.svg?v=fbba211cc8d1#still" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Alchemist-10/Alchemist-10/main/assets/contribution-city-dark.svg?v=fbba211cc8d1" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Alchemist-10/Alchemist-10/main/assets/contribution-city-light.svg?v=d21182cb6e47" />
+  <img src="https://raw.githubusercontent.com/Alchemist-10/Alchemist-10/main/assets/contribution-city-dark.svg?v=fbba211cc8d1" alt="An isometric city with windows that light up across the skyline. Each lot is a day and each building is proportional to that day's GitHub contribution count." width="100%" />
 </picture>
 
 ---

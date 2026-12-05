@@ -5,13 +5,17 @@ Python standard library only. --refresh uses GITHUB_TOKEN; no credentials are st
 from __future__ import annotations
 import argparse
 from datetime import datetime
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/contributions.json'
+README = ROOT / 'README.md'
+RAW_ASSETS = 'https://raw.githubusercontent.com/Alchemist-10/Alchemist-10/main/assets'
 
 
 def fetch_calendar():
@@ -116,10 +120,22 @@ def main():
     calendar = fetch_calendar() if args.refresh else json.loads(DATA.read_text())
     validate(calendar)
     rendered = {theme:city(calendar,theme) for theme in ['dark','light']}
+    readme = README.read_text(encoding='utf-8')
+    updated_readme = readme
+    for theme, content in rendered.items():
+        # GitHub's relative image redirect drops query parameters. Use the raw URL.
+        url = f'{RAW_ASSETS}/contribution-city-{theme}.svg'
+        version = sha256(content.encode('utf-8')).hexdigest()[:12]
+        pattern = re.escape(url) + r'(?:\?v=[0-9a-f]+)?(?=[#"])'
+        updated_readme, links = re.subn(pattern, f'{url}?v={version}', updated_readme)
+        if not links:
+            raise ValueError(f'No {theme} contribution city links found in README.md.')
     if args.refresh:
         DATA.write_text(json.dumps(calendar,indent=2)+'\n', encoding='utf8')
     for theme, content in rendered.items():
         (ROOT / f'assets/contribution-city-{theme}.svg').write_text(content, encoding='utf8')
+    if updated_readme != readme:
+        README.write_text(updated_readme, encoding='utf-8', newline='\n')
     print(f"Rendered city: {calendar['totalContributions']} actual contributions")
 
 
