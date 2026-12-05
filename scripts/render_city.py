@@ -72,7 +72,8 @@ def city(calendar, theme):
     days = validate(calendar)
     dark = theme == 'dark'
     bg, ink, muted, line = ('#080808','#eeeeee','#a1a1a1','#343434') if dark else ('#fafafa','#151515','#666666','#c5c5c5')
-    green, blue, red = ('#4ade80', '#66b4ff', '#ff5b65') if dark else ('#087b48', '#165cc2', '#c52338')
+    green, red, peak_red = ('#4ade80', '#ee595f', '#ff9aa0') if dark else ('#087b48', '#bf4750', '#ae102c')
+    glow_opacity = '.9' if dark else '.65'
     total = calendar['totalContributions']
     mapped = sum(d['contributionCount'] for d in days)
     active = sum(d['contributionCount'] > 0 for d in days)
@@ -80,9 +81,10 @@ def city(calendar, theme):
     period = f"{days[0]['date']} / {days[-1]['date']}"
     coverage = f' The daily grid accounts for {mapped} of those contributions.' if mapped < total else ''
     map_note = f' / {mapped} MAPPED TO DAILY LOTS' if mapped < total else ''
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" id="still" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc"><title id="title">Alchemist-10 contribution city</title><desc id="desc">GitHub reports {total} contributions.{coverage} The daily grid spans {len(days)} days, with {active} active days. Each building is proportional to its daily count. The busiest days have red windows, and other buildings have green or blue windows.</desc>',
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" id="still" width="1200" height="490" viewBox="0 0 1200 490" role="img" aria-labelledby="title desc"><title id="title">Alchemist-10 contribution city</title><desc id="desc">GitHub reports {total} contributions.{coverage} The daily grid spans {len(days)} days, with {active} active days. Each building is proportional to its daily count. Windows light up red or green, with a brighter red glow on the busiest days.</desc>',
          '<style>@keyframes lights-on{from{opacity:.14}to{opacity:1}}@media (prefers-reduced-motion:no-preference){svg:not(:target) .windows{animation:lights-on .85s ease-out var(--delay) both}}</style>',
-         f'<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4" stroke="{ink}" stroke-width=".6"/></pattern></defs>',
+         f'<defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4" stroke="{ink}" stroke-width=".6"/></pattern>'
+         '<filter id="peak-glow" x="-175%" y="-15%" width="450%" height="130%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.6"/></filter></defs>',
          f'<rect width="1200" height="490" fill="{bg}"/>',
          f'<g font-family="monospace" fill="{ink}"><text x="46" y="46" font-size="12" letter-spacing="3">A YEAR, BUILT ONE DAY AT A TIME</text><text x="46" y="85" font-size="28" font-weight="bold">CONTRIBUTION CITY</text><text x="1154" y="46" text-anchor="end" font-size="12" fill="{muted}">ALCHEMIST-10 / GITHUB</text><text x="1154" y="81" text-anchor="end" font-size="12" fill="{muted}">{period}</text></g>']
     buildings = []
@@ -100,13 +102,17 @@ def city(calendar, theme):
             shape += f'<path d="M{x+10:.1f},{y-height+5:.1f}l10,-5v{height:.1f}l-10,5z" fill="url(#hatch)" stroke="{ink}" stroke-width=".8"/>'
             shape += f'<path d="M{x:.1f},{y-height:.1f}l10,-5 10,5 -10,5z" fill="{ink}" stroke="{ink}" stroke-width=".6"/>'
             date_seed = sha256(day['date'].encode('ascii')).digest()[0]
-            window = red if count == peak else (green, blue)[date_seed % 2]
+            busiest = count == peak
+            window = peak_red if busiest else (green, red)[date_seed % 2]
             levels = list(range(4, int(height) - 2, 9)) or [height / 2]
             window_paths = ''.join(f'M{x+2.5:.1f},{y+1.25-level:.1f}l4,2' for level in levels)
-            stroke_width = min(2.3, height / 2)
+            stroke_width = min(2.9 if busiest else 2.3, height / 2)
             delay = .12 + week_index * .058 + day['weekday'] * .064
-            shape += (f'<path class="windows" style="--delay:{delay:.2f}s" '
-                      f'd="{window_paths}" fill="none" stroke="{window}" stroke-width="{stroke_width:.2f}"/>')
+            shape += f'<g class="windows" style="--delay:{delay:.2f}s" fill="none">'
+            if busiest:
+                shape += (f'<path d="{window_paths}" stroke="{red}" stroke-width="6" '
+                          f'opacity="{glow_opacity}" filter="url(#peak-glow)"/>')
+            shape += f'<path d="{window_paths}" stroke="{window}" stroke-width="{stroke_width:.2f}"/></g>'
             buildings.append((y, shape + '</g>'))
     s.extend(shape for _, shape in sorted(buildings))
     s += [f'<path d="M46 392H1154" stroke="{line}"/>',f'<g font-family="monospace" fill="{ink}"><text x="46" y="426" font-size="28" font-weight="bold">{total}</text><text x="140" y="425" font-size="11" fill="{muted}">GITHUB CONTRIBUTIONS</text><text x="365" y="426" font-size="28" font-weight="bold">{active}</text><text x="435" y="425" font-size="11" fill="{muted}">ACTIVE DAYS</text><text x="660" y="426" font-size="28" font-weight="bold">{peak}</text><text x="730" y="425" font-size="11" fill="{muted}">BUSIEST DAY</text><text x="46" y="464" font-size="10" fill="{muted}">ONE LOT = ONE DAY / HEIGHT FOLLOWS DAILY COUNT{map_note} / REFRESHED WEEKLY</text></g></svg>']
