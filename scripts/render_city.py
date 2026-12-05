@@ -15,7 +15,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data/contributions.json'
 README = ROOT / 'README.md'
-RAW_ASSETS = 'https://raw.githubusercontent.com/Alchemist-10/Alchemist-10/main/assets'
+CITY_ASSETS = ROOT / 'assets/contribution-city'
 
 
 def fetch_calendar():
@@ -113,6 +113,11 @@ def city(calendar, theme):
     return ''.join(s)
 
 
+def city_asset(theme, content):
+    version = sha256(content.encode('utf-8')).hexdigest()[:12]
+    return CITY_ASSETS / f'{theme}-{version}.svg'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--refresh', action='store_true')
@@ -122,20 +127,27 @@ def main():
     rendered = {theme:city(calendar,theme) for theme in ['dark','light']}
     readme = README.read_text(encoding='utf-8')
     updated_readme = readme
+    assets = {}
     for theme, content in rendered.items():
-        # GitHub's relative image redirect drops query parameters. Use the raw URL.
-        url = f'{RAW_ASSETS}/contribution-city-{theme}.svg'
-        version = sha256(content.encode('utf-8')).hexdigest()[:12]
-        pattern = re.escape(url) + r'(?:\?v=[0-9a-f]+)?(?=[#"])'
-        updated_readme, links = re.subn(pattern, f'{url}?v={version}', updated_readme)
+        # A new filename avoids GitHub's cache for a previous version of the city.
+        asset = city_asset(theme, content)
+        assets[asset] = content
+        pattern = rf'assets/contribution-city/{theme}-[0-9a-f]{{12}}\.svg(?=[#"])'
+        url = asset.relative_to(ROOT).as_posix()
+        updated_readme, links = re.subn(pattern, url, updated_readme)
         if not links:
             raise ValueError(f'No {theme} contribution city links found in README.md.')
+    CITY_ASSETS.mkdir(parents=True, exist_ok=True)
+    for asset, content in assets.items():
+        if not asset.exists() or asset.read_bytes() != content.encode('utf-8'):
+            asset.write_text(content, encoding='utf-8', newline='\n')
     if args.refresh:
         DATA.write_text(json.dumps(calendar,indent=2)+'\n', encoding='utf8')
-    for theme, content in rendered.items():
-        (ROOT / f'assets/contribution-city-{theme}.svg').write_text(content, encoding='utf8')
     if updated_readme != readme:
         README.write_text(updated_readme, encoding='utf-8', newline='\n')
+    for asset in CITY_ASSETS.glob('*.svg'):
+        if asset not in assets and re.fullmatch(r'(dark|light)-[0-9a-f]{12}\.svg', asset.name):
+            asset.unlink()
     print(f"Rendered city: {calendar['totalContributions']} actual contributions")
 
 

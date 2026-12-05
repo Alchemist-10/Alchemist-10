@@ -31,8 +31,11 @@ spec.loader.exec_module(module)
 calendar=json.loads((root/'data/contributions.json').read_text())
 module.validate(calendar)
 for theme in ('dark', 'light'):
-    asset = root / f'assets/contribution-city-{theme}.svg'
-    assert module.city(calendar, theme) == asset.read_text(encoding='utf-8')
+    content = module.city(calendar, theme)
+    asset = module.city_asset(theme, content)
+    assert content == asset.read_text(encoding='utf-8')
+    assert asset.relative_to(root).as_posix() in text
+    assert ET.parse(asset).getroot().tag.endswith('svg')
 daily_sum = sum(day['contributionCount'] for week in calendar['weeks'] for day in week['contributionDays'])
 bad = dict(calendar, totalContributions=daily_sum - 1)
 try:

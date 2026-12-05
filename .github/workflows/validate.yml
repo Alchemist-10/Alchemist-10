@@ -12,4 +12,4 @@ jobs:
           python-version: '3.12'
       - run: python scripts/render_city.py
       - run: python scripts/validate_profile.py
-      - run: git diff --exit-code -- README.md assets/contribution-city-dark.svg assets/contribution-city-light.svg
+      - run: git diff --exit-code -- README.md assets/contribution-city
