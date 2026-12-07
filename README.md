@@ -78,11 +78,11 @@ A campus mentorship platform for posting learning requests, finding a mentor, an
 ### A year, built one day at a time
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/contribution-city/light-0355f4264dd7.svg#still" />
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/contribution-city/dark-371a1bc511e5.svg#still" />
-  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-city/dark-371a1bc511e5.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-city/light-0355f4264dd7.svg" />
-  <img src="assets/contribution-city/dark-371a1bc511e5.svg" alt="An isometric city with red and green windows. The tallest buildings mark the busiest GitHub contribution days and have a brighter red glow." width="100%" />
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/contribution-city/light-16b5adf75450.svg#still" />
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/contribution-city/dark-b225a9d3c570.svg#still" />
+  <source media="(prefers-color-scheme: dark)" srcset="assets/contribution-city/dark-b225a9d3c570.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/contribution-city/light-16b5adf75450.svg" />
+  <img src="assets/contribution-city/dark-b225a9d3c570.svg" alt="An isometric city with red and green windows. The tallest buildings mark the busiest GitHub contribution days and have a brighter red glow." width="100%" />
 </picture>
 
 ---
